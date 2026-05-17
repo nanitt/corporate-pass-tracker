@@ -1,6 +1,7 @@
 // ── CONFIGURE THESE ─────────────────────────────────────────────
-const MAIN_SHEET_NAME = 'Sheet1'; // Change to match your sheet's tab name
-const HAS_HEADER_ROW  = true;     // Set false if row 1 is already a member
+const SPREADSHEET_ID  = '1MqTE-PubQjuxNfc5tO27iRZUjic5g0uwypCeorPOy1Y';
+const MAIN_SHEET_NAME = 'Sheet1';
+const HAS_HEADER_ROW  = false;
 const PASSES_PER_BOOK = 50;
 // ────────────────────────────────────────────────────────────────
 //
@@ -39,7 +40,7 @@ function getMembers() {
 
 // Logs a pass use. Returns { remaining, used } or throws on error.
 function logPass(memberId, passNumber) {
-  const ss    = SpreadsheetApp.getActiveSpreadsheet();
+  const ss    = SpreadsheetApp.openById(SPREADSHEET_ID);
   const sheet = ss.getSheetByName(MAIN_SHEET_NAME);
   const allRows = sheet.getDataRange().getValues();
   const dataStart = HAS_HEADER_ROW ? 1 : 0;
@@ -98,7 +99,7 @@ function getRecentLogs() {
 // ── Private helpers ───────────────────────────────────────────────
 
 function getMemberRows_() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(MAIN_SHEET_NAME);
+  var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(MAIN_SHEET_NAME);
   if (!sheet) throw new Error('Sheet "' + MAIN_SHEET_NAME + '" not found. Check MAIN_SHEET_NAME in Code.gs.');
   var values = sheet.getDataRange().getValues();
   return HAS_HEADER_ROW ? values.slice(1) : values;
@@ -110,7 +111,7 @@ function parseRange_(str) {
 }
 
 function getOrCreateLogSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var log = ss.getSheetByName('ActivityLog');
   if (!log) {
     log = ss.insertSheet('ActivityLog');
